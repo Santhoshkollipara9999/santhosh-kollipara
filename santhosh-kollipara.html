@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Santhosh Kollipara</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --surface:#ffffff;
+    --surface-2:#eef2f5;
+    --ink:#101828;
+    --muted:#475467;
+    --line:#e2e6ea;
+    --accent:#0f766e;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6f4f1;
+    --gold:#b7791f;
+    --gold-soft:#fdf6e3;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1117;
+      --surface:#141b24;
+      --surface-2:#1a2430;
+      --ink:#f2f4f7;
+      --muted:#98a2b3;
+      --line:#263242;
+      --accent:#2dd4bf;
+      --accent-ink:#06201c;
+      --accent-soft:#12312d;
+      --gold:#f0c35c;
+      --gold-soft:#2a2312;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter, ui-sans-system, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,[role="button"]{min-height:2.25rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+  /* Hero */
+  .hero{padding:36px 0 8px}
+  .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px 28px;overflow:hidden;position:relative}
+  .hero-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--accent)}
+  .hero-top{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+  .avatar{width:84px;height:84px;border-radius:22px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:30px;letter-spacing:-0.02em;flex:0 0 auto}
+  .hero-main{flex:1;min-width:260px}
+  h1{font-size:42px;line-height:1.05;letter-spacing:-0.03em;margin:2px 0 6px;font-weight:800}
+  .role{font-size:17px;font-weight:650;color:var(--ink);margin:0}
+  .loc{color:var(--muted);font-size:14.5px;margin:6px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .dot{width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block}
+  .intro{margin:20px 0 0;font-size:16.5px;color:var(--muted);max-width:720px}
+  .intro strong{color:var(--ink);font-weight:650}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:650;font-size:14.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.btn.primary{background:var(--ink);color:#0c1117}}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .stat{background:var(--surface-2);border-radius:14px;padding:16px}
+  .stat b{display:block;font-size:22px;line-height:1;letter-spacing:-0.02em}
+  .stat span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:6px}
+  /* Sections */
+  section{margin-top:36px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+  h2{font-size:24px;letter-spacing:-0.02em;line-height:1.15;margin:0;font-weight:750}
+  .sec-note{font-size:13.5px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 6px;font-size:18px;line-height:1.25;letter-spacing:-0.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .tag{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  .tag.teal{background:var(--accent-soft);color:var(--accent)}
+  .tag.gold{background:var(--gold-soft);color:var(--gold)}
+  .card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  .list li{font-size:14.5px;color:var(--muted);padding-left:18px;position:relative}
+  .list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .list li strong{color:var(--ink)}
+  .link-row{margin-top:16px;font-size:14.5px;font-weight:650}
+  /* Timeline */
+  .timeline{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .job{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:22px;border-top:1px solid var(--line)}
+  .job:first-child{border-top:none}
+  .when{font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
+  .when span{display:block;font-weight:500;margin-top:2px}
+  .job h3{margin:0;font-size:16.5px;line-height:1.3}
+  .org{font-size:14px;font-weight:650;color:var(--accent);margin:2px 0 6px}
+  .job p{margin:0;color:var(--muted);font-size:14.5px}
+  /* Expertise */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--surface);border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:13.5px;font-weight:600}
+  .cred{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cred .card{padding:18px}
+  .cred b{font-size:15px;display:block}
+  .cred span{font-size:13.5px;color:var(--muted)}
+  /* Focus */
+  .focus{background:var(--ink);color:var(--bg);border-radius:24px;padding:28px}
+  @media (prefers-color-scheme: dark){.focus{background:#e8edf2;color:#0c1117}}
+  .focus h2{color:inherit}
+  .focus p{color:inherit;opacity:.82;margin:10px 0 0;max-width:680px;font-size:15.5px}
+  .focus .chips{margin-top:18px}
+  .focus .chip{background:transparent;border-color:currentColor;color:inherit;opacity:.95}
+  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+  @media (max-width:760px){
+    h1{font-size:34px}
+    .hero-card{padding:24px 20px}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid2,.cred{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:6px}
+    .wrap{padding:0 14px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-card">
+      <div class="hero-top">
+        <div class="avatar" aria-hidden="true">SK</div>
+        <div class="hero-main">
+          <h1>Santhosh Kumar Kollipara</h1>
+          <p class="role">Head of Operations, MEXD Worldwide. Founder. Compliance and Operations Leader.</p>
+          <p class="loc"><span>Melbourne, Australia</span><span class="dot"></span><span>Crypto, fintech and payments</span><span class="dot"></span><span>7 years in crypto and fintech</span><span class="dot"></span><span>13 years in retail</span></p>
+        </div>
+      </div>
+      <p class="intro">I build and run products in <strong>crypto, fintech and payments</strong>. My work sits at the point where product, operations and compliance meet. I lead operations for a worldwide trading group, co-founded a payments company as Compliance Lead and MLRO, and founded a property service for families living overseas.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/santhosh-kollipara-02b126226" target="_blank" rel="noopener">View LinkedIn profile</a>
+        <a class="btn" href="https://www.mylandupdates.com" target="_blank" rel="noopener">Visit My Land Updates</a>
+        <a class="btn" href="#experience">See work experience</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>7 years</b><span>In crypto and fintech. 13 years in retail</span></div>
+        <div class="stat"><b>Head of Operations</b><span>MEXD Worldwide, MultiBank Group. Leads Indian operations</span></div>
+        <div class="stat"><b>Co-founder</b><span>Digital Pay Services. Compliance Lead and MLRO</span></div>
+        <div class="stat"><b>Founder</b><span>My Land Updates. Property monitoring for NRIs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="ventures">
+    <div class="sec-head"><h2>Founding experience</h2><span class="sec-note">Two ventures, built from the ground up</span></div>
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head"><h3>Digital Pay Services Pty Ltd</h3><span class="tag teal">Co-founder</span></div>
+        <p>An innovative payments company built around two ideas. Simple QR code payments for everyday use. And a phone pay and savings platform for kids, designed to help families teach money habits early.</p>
+        <ul class="list">
+          <li><strong>Co-founder from 2024 to present.</strong> Helped shape the product, the business and the go to market plan.</li>
+          <li><strong>Compliance Lead and MLRO.</strong> Led the compliance setup and the money laundering reporting role.</li>
+          <li><strong>Paperwork and foundations.</strong> Drafted the core company paperwork and compliance documents needed to get the business started.</li>
+          <li><strong>Product focus.</strong> QR payments that are fast and low friction, plus a safe and controlled way for kids to pay and save.</li>
+          <li><strong>Cross border remittances.</strong> DPS also plans to extend into cross border remittances.</li>
+          <li><strong>AFSL application lodged.</strong> The licence is awaited. It is expected to be expedited in the next few months.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>My Land Updates</h3><span class="tag gold">Founder</span></div>
+        <p>Property monitoring for NRIs who own land in Andhra Pradesh and Telangana and live overseas. The service gives owners clear proof of what is happening on their land, without needing to travel or rely on second hand updates.</p>
+        <ul class="list">
+          <li><strong>Founder and Managing Director.</strong> Built the service for NRI families who need trusted eyes on the ground.</li>
+          <li><strong>Local visits and proof.</strong> On the ground checks with geotagged photos and clear written updates.</li>
+          <li><strong>Built for trust.</strong> Regular updates so owners can spot encroachment, changes or issues early.</li>
+        </ul>
+        <p class="link-row"><a href="https://www.mylandupdates.com" target="_blank" rel="noopener">mylandupdates.com →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><h2>Work experience</h2><span class="sec-note">Product, operations and compliance</span></div>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">May 2021 to Present<span>Melbourne and India</span></div>
+        <div>
+          <h3>Head of Operations, MEXD Worldwide. Head of Product, Australia.</h3>
+          <p class="org">MEX Digital, MultiBank Group</p>
+          <p>MEX Digital is part of MultiBank Group, a worldwide group. The group has branches in 25 countries, holds 18 plus regulatory licences, and runs 35 billion dollars in trading volume per day. I lead Indian operations for MEXD Worldwide. I helped the group secure licences with ASIC and VARA. Right now I am in negotiations with Indian regulators to get the exchange an ETP licence and crypto registration with FIU-IND.</p>
+          <p class="link-row"><a href="https://mexdworldwide.com" target="_blank" rel="noopener">mexdworldwide.com →</a></p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2024 to Present<span>Melbourne</span></div>
+        <div>
+          <h3>Co-founder, Compliance Lead and MLRO</h3>
+          <p class="org">Digital Pay Services Pty Ltd</p>
+          <p>Co-founded a QR code payment platform and a kids phone pay and savings platform. Led compliance and acted as MLRO. Drafted the founding paperwork and built the compliance base for the business. DPS also plans to extend into cross border remittances. An AFSL application has been lodged and the licence is awaited, expected to be expedited in the next few months.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Jun 2023 to Aug 2025<span>Advisory</span></div>
+        <div>
+          <h3>Advisory Role</h3>
+          <p class="org">Riqueza.io</p>
+          <p>Advisory work across product and strategy in fintech. Supported the team with experience from crypto, payments and regulated operations.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Oct 2019 to Feb 2021<span>Australia</span></div>
+        <div>
+          <h3>Customer Service Operations Manager</h3>
+          <p class="org">ZebPay Australia</p>
+          <p>Led customer service operations for a crypto exchange. Managed support quality, product feedback and day to day operations.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Independent<span>Cross border</span></div>
+        <div>
+          <h3>Founder and Product Strategy Lead</h3>
+          <p class="org">Cross border remittance and stablecoin rails initiative</p>
+          <p>Led product strategy for an independent initiative focused on cross border remittance and stablecoin rails. Explored faster and lower cost ways to move money across borders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>What I do best</h2></div>
+    <div class="chips">
+      <span class="chip">Product management</span>
+      <span class="chip">Operations leadership</span>
+      <span class="chip">Compliance and MLRO</span>
+      <span class="chip">AML and CTF</span>
+      <span class="chip">Payments and QR payments</span>
+      <span class="chip">Crypto exchanges</span>
+      <span class="chip">Regulated financial services</span>
+      <span class="chip">Cross border remittance</span>
+      <span class="chip">Stablecoin rails</span>
+      <span class="chip">Risk and controls</span>
+      <span class="chip">Customer operations</span>
+      <span class="chip">Startup founding</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Credentials and education</h2></div>
+    <div class="cred">
+      <div class="card"><b>RG146</b><span>Completed. Financial services qualification for advice and compliance roles in Australia.</span></div>
+      <div class="card"><b>Compliance training</b><span>Training through HN Law. Grounded in Australian financial services compliance.</span></div>
+      <div class="card"><b>Master of Environmental Health Science</b><span>Swinburne University. Postgraduate study completed in Australia.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="focus">
+      <h2>Open to senior roles in fintech, crypto and payments</h2>
+      <p>I am interested in senior executive roles in operations and compliance. The best fit is a regulated business where growth and strong controls need to work together. Melbourne based. Sydney roles work if they offer work from home.</p>
+      <div class="chips">
+        <span class="chip">Chief Executive Officer</span>
+        <span class="chip">Chief Operating Officer</span>
+        <span class="chip">Country Manager</span>
+        <span class="chip">General Manager</span>
+        <span class="chip">Head of Operations</span>
+        <span class="chip">Head of Compliance</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Santhosh Kumar Kollipara. Melbourne, Australia.</span>
+    <span><a href="https://www.linkedin.com/in/santhosh-kollipara-02b126226" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.mylandupdates.com" target="_blank" rel="noopener">My Land Updates</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
